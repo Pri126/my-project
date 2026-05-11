@@ -4,22 +4,22 @@ include_once "connection.php";
 ?>
 
 <!-- Hero Section -->
-<section class="hero-section py-5 overflow-hidden position-relative" style="background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);">
+<section class="hero-section py-5 overflow-hidden position-relative">
     <div class="container position-relative" style="z-index: 2;">
         <div class="row align-items-center min-vh-50 py-5">
             <div class="col-lg-6">
-                <span class="badge bg-primary-subtle text-primary mb-3 px-3 py-2 rounded-pill fw-bold">NEW RELEASES NOW SHOWING</span>
-                <h1 class="display-3 fw-bold mb-3 text-main">Experience Cinema Like Never Before</h1>
-                <p class="lead text-muted mb-4 fs-4">Book tickets for the latest blockbusters in just a few clicks. Minimal, fast, and secure booking for your favorite theaters.</p>
+                <span class="badge netflix-badge mb-3 px-3 py-2 fw-bold">NEW RELEASES NOW SHOWING</span>
+                <h1 class="netflix-title mb-3">Experience Cinema Like Never Before</h1>
+                <p class="netflix-description mb-4">Book tickets for the latest blockbusters in just a few clicks. Minimal, fast, and secure booking for your favorite theaters.</p>
                 <div class="d-flex gap-3">
-                    <a href="#movies" class="btn btn-primary px-5 py-3 fw-bold rounded-3 shadow">Browse Movies</a>
-                    <a href="about.php" class="btn btn-outline-primary px-5 py-3 fw-bold rounded-3">Learn More</a>
+                    <a href="#movies" class="btn netflix-btn-primary px-5 py-3 fw-bold">Browse Movies</a>
+                    <a href="about.php" class="btn netflix-btn-secondary px-5 py-3 fw-bold">Learn More</a>
                 </div>
             </div>
             <div class="col-lg-6 d-none d-lg-block">
                 <div class="position-relative">
-                    <div class="hero-blob position-absolute top-50 start-50 translate-middle" style="width: 500px; height: 500px; background: rgba(59, 130, 246, 0.1); filter: blur(80px); border-radius: 50%; z-index: -1;"></div>
-                    <img src="images/banner1.jpg" class="img-fluid rounded-4 shadow-2xl transform-hover" alt="Cinema Experience" style="transition: transform 0.5s ease;">
+                    <div class="hero-blob position-absolute top-50 start-50 translate-middle" style="width: 500px; height: 500px; background: rgba(59, 130, 246, 0.1); border-radius: 50%; z-index: -1;"></div>
+                    <img src="images/netflix-background.webp" class="img-fluid rounded-4 shadow-2xl transform-hover" alt="Cinema Experience" style="transition: transform 0.5s ease;">
                 </div>
             </div>
         </div>
@@ -48,10 +48,10 @@ if (isset($connection)) {
 
 if (!empty($featuredMovies)):
 ?>
-<section class="py-5 bg-white border-bottom">
-    <div class="container">
-        <div class="d-flex justify-content-between align-items-center mb-4">
-            <h4 class="fw-bold m-0"><i class="fa fa-star text-warning me-2"></i> Featured Blockbusters</h4>
+<section class="parallax-section py-5 border-bottom position-relative">
+    <div class="container position-relative">
+        <div class="d-flex justify-content-between align-items-center me-2">
+            <h4 class="fw-bold m-0"><i class="fa fa-star text-warning "></i> Featured Blockbusters</h4>
             <a href="movies.php" class="text-primary text-decoration-none small fw-bold">View All <i class="fa fa-arrow-right ms-1"></i></a>
         </div>
         <div class="row g-4">
@@ -157,28 +157,41 @@ if (!empty($featuredMovies)):
 </section>
 
 <!-- Features Section -->
-<section class="section-padding bg-light">
+<section class="netflix-features section-padding">
     <div class="container">
-        <div class="row g-4 text-center">
+        <div class="netflix-features-header text-center mb-5">
+            <h2 class="netflix-features-title">Why Choose Cinevo?</h2>
+            <p class="netflix-features-subtitle">Premium cinema experience at your fingertips</p>
+        </div>
+        
+        <div class="row g-4 netflix-features-grid">
             <div class="col-md-4">
-                <div class="p-4">
-                    <i class="fa fa-ticket fa-3x text-primary mb-4"></i>
-                    <h4>Easy Booking</h4>
-                    <p class="text-muted">Select your movie, class, and seat in just 3 simple steps.</p>
+                <div class="netflix-feature-card text-center">
+                    <div class="netflix-feature-icon">
+                        <i class="fa fa-film text-center"></i>
+                    </div>
+                    <h3 class="netflix-feature-title">Premium Content</h3>
+                    <p class="netflix-feature-desc">Latest blockbusters and classic movies in stunning quality</p>
                 </div>
             </div>
+            
             <div class="col-md-4">
-                <div class="p-4">
-                    <i class="fa fa-star fa-3x text-primary mb-4"></i>
-                    <h4>Top Ratings</h4>
-                    <p class="text-muted">See what others are saying before you book your ticket.</p>
+                <div class="netflix-feature-card text-center">
+                    <div class="netflix-feature-icon">
+                        <i class="fa fa-couch"></i>
+                    </div>
+                    <h3 class="netflix-feature-title">Comfortable Seats</h3>
+                    <p class="netflix-feature-desc">Luxury seating with premium viewing experience</p>
                 </div>
             </div>
+            
             <div class="col-md-4">
-                <div class="p-4">
-                    <i class="fa fa-mobile fa-3x text-primary mb-4"></i>
-                    <h4>Mobile Ready</h4>
-                    <p class="text-muted">Book on the go with our fully responsive mobile interface.</p>
+                <div class="netflix-feature-card text-center">
+                    <div class="netflix-feature-icon">
+                        <i class="fa fa-mobile-alt"></i>
+                    </div>
+                    <h3 class="netflix-feature-title">Mobile Booking</h3>
+                    <p class="netflix-feature-desc">Book tickets anywhere, anytime on any device</p>
                 </div>
             </div>
         </div>
@@ -239,6 +252,8 @@ document.addEventListener('DOMContentLoaded', function () {
             emptyState.classList.toggle('d-none', visibleCount > 0);
         });
     });
+
+    // Parallax scrolling effect is now handled by CSS background-attachment: fixed
 });
 </script>
 

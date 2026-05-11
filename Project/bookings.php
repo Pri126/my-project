@@ -5,6 +5,245 @@ ini_set('display_errors', 1);
 include_once "header.php";
 include_once "connection.php";
 require_once "code.php";
+?>
+<style>
+body { 
+    background: linear-gradient(135deg, #0f0f0f 0%, #1a1a2e 25%, #16213e 50%, #0f3460 75%, #1a1a2e 100%); 
+    min-height: 100vh; 
+    position: relative;
+}
+
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(45deg, rgba(229, 9, 20, 0.08) 0%, rgba(244, 6, 18, 0.05) 50%, rgba(229, 9, 20, 0.08) 100%);
+    z-index: -1;
+    pointer-events: none;
+}
+
+.booking-container {
+    position: relative;
+    z-index: 1;
+}
+
+.booking-header {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    padding: 2rem;
+    margin-bottom: 2rem;
+    text-align: center;
+}
+
+.booking-header h1 {
+    color: white;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    font-size: 2rem;
+}
+
+.booking-header p {
+    color: rgba(255, 255, 255, 0.8);
+    margin-bottom: 0;
+}
+
+.booking-form {
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 16px;
+    padding: 2rem;
+    margin-bottom: 2rem;
+}
+
+.form-label {
+    color: white;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+.form-control, .form-select {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: white;
+    border-radius: 12px;
+    padding: 0.75rem 1rem;
+    transition: all 0.3s ease;
+}
+
+.form-control:focus, .form-select:focus {
+    background: rgba(255, 255, 255, 0.15);
+    border-color: #e50914;
+    box-shadow: 0 0 0 3px rgba(229, 9, 20, 0.2);
+    color: white;
+}
+
+.form-control::placeholder {
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.form-select option {
+    background: #1a1a2e;
+    color: white;
+}
+
+.seat-selection-area {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 16px;
+    padding: 2rem;
+    margin-bottom: 2rem;
+}
+
+.screen-display {
+    background: linear-gradient(180deg, #e50914 0%, #b20710 100%);
+    color: white;
+    padding: 1rem 3rem;
+    border-radius: 50px 50px 100px 100px;
+    margin: 0 auto;
+    max-width: 400px;
+    box-shadow: 0 15px 40px rgba(229, 9, 20, 0.3);
+    font-weight: 600;
+    letter-spacing: 2px;
+    animation: glow 2s ease-in-out infinite alternate;
+}
+
+@keyframes glow {
+    from { box-shadow: 0 15px 40px rgba(229, 9, 20, 0.3); }
+    to { box-shadow: 0 15px 50px rgba(229, 9, 20, 0.5); }
+}
+
+.seat {
+    width: 35px;
+    height: 35px;
+    margin: 3px;
+    border-radius: 8px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    background: rgba(255, 255, 255, 0.1);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.seat:hover:not(.booked) {
+    background: rgba(229, 9, 20, 0.3);
+    border-color: #e50914;
+    transform: scale(1.1);
+}
+
+.seat.selected {
+    background: #e50914;
+    border-color: #e50914;
+    color: white;
+    transform: scale(1.05);
+}
+
+.seat.booked {
+    background: rgba(255, 255, 255, 0.05);
+    border-color: rgba(255, 255, 255, 0.2);
+    cursor: not-allowed;
+    color: rgba(255, 255, 255, 0.4);
+}
+
+.legend-badges {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.legend-badge {
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.legend-badge.available {
+    background: rgba(40, 167, 69, 0.2);
+    color: #4ade80;
+    border-color: rgba(74, 222, 128, 0.3);
+}
+
+.legend-badge.booked {
+    background: rgba(239, 68, 68, 0.2);
+    color: #f87171;
+    border-color: rgba(248, 113, 113, 0.3);
+}
+
+.legend-badge.selected {
+    background: rgba(229, 9, 20, 0.2);
+    color: #f87171;
+    border-color: rgba(229, 9, 20, 0.3);
+}
+
+.selected-seats-display {
+    background: rgba(59, 130, 246, 0.1);
+    border: 1px solid rgba(59, 130, 246, 0.3);
+    border-radius: 12px;
+    padding: 1rem;
+    color: white;
+    margin-bottom: 1.5rem;
+}
+
+.confirm-btn {
+    background: linear-gradient(135deg, #e50914 0%, #f40612 100%);
+    border: none;
+    border-radius: 12px;
+    padding: 1rem 2rem;
+    font-weight: 600;
+    font-size: 1.1rem;
+    color: white;
+    transition: all 0.3s ease;
+    box-shadow: 0 8px 25px rgba(229, 9, 20, 0.3);
+}
+
+.confirm-btn:hover:not(:disabled) {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 35px rgba(229, 9, 20, 0.4);
+    background: linear-gradient(135deg, #f40612 0%, #e50914 100%);
+}
+
+.confirm-btn:disabled {
+    background: rgba(255, 255, 255, 0.1);
+    color: rgba(255, 255, 255, 0.4);
+    cursor: not-allowed;
+}
+
+.price-display {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    padding: 1.5rem;
+    color: white;
+    text-align: center;
+}
+
+.price-display h3 {
+    color: #ffd700;
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+}
+
+.price-display p {
+    color: rgba(255, 255, 255, 0.8);
+    margin-bottom: 0;
+}
+</style>
+<?php
 
 if (!$connection) {
     die("Database connection failed: " . mysqli_connect_error());
@@ -271,7 +510,7 @@ foreach ($all_classes as $cls) {
 }
 ?>
 
-<div class="container py-5 mt-5">
+<div class="container booking-container py-5 mt-5">
     <div class="row justify-content-center">
         <div class="col-md-10">
 
@@ -298,14 +537,14 @@ foreach ($all_classes as $cls) {
 
             <?php if ($success): ?>
                 <!-- SUCCESS CARD -->
-                <div class="card shadow border-0 rounded-4 p-5 text-center" style="background: #f8fff9;">
+                <div class="booking-header">
                     <div class="mb-3">
-                        <i class="fa fa-check-circle fa-4x text-success"></i>
+                        <i class="fa fa-check-circle fa-4x" style="color: #4ade80;"></i>
                     </div>
-                    <h1 class="text-success fw-bold">Booking Successful!</h1>
-                    <hr>
-                    <p class="lead">Your ticket for <b><?php echo htmlspecialchars($details['movie']); ?></b> is confirmed.</p>
-                    <div class="alert alert-light border text-start d-inline-block p-4 mt-3 rounded-3">
+                    <h1 style="color: #4ade80; font-weight: 700;">Booking Successful!</h1>
+                    <hr style="border-color: rgba(255, 255, 255, 0.2);">
+                    <p style="color: rgba(255, 255, 255, 0.9); font-size: 1.1rem;">Your ticket for <b><?php echo htmlspecialchars($details['movie']); ?></b> is confirmed.</p>
+                    <div class="price-display">
                         <p class="mb-1"><b>📅 Date:</b> <?php echo htmlspecialchars($details['date']); ?></p>
                         <p class="mb-1"><b>🕐 Time:</b> <?php echo htmlspecialchars($details['time']); ?></p>
                         <p class="mb-1"><b>💺 Class:</b> <?php echo htmlspecialchars($details['class']); ?></p>
@@ -322,14 +561,14 @@ foreach ($all_classes as $cls) {
 
             <?php else: ?>
                 <!-- BOOKING FORM -->
-                <div class="card shadow-sm border-0 rounded-4 p-4 p-lg-5">
-                    <h2 class="fw-bold mb-4">🎬 Book Your Movie</h2>
+                <div class="booking-form">
+                    <h2 style="color: white; font-weight: 700; margin-bottom: 2rem; font-size: 1.8rem;">🎬 Book Your Movie</h2>
                     <form action="bookings.php" method="POST">
                         <div class="row g-4">
                             <!-- Poster Box -->
                             <div class="col-md-5">
-                                <div id="posterBox" class="bg-light rounded-4 d-flex align-items-center justify-content-center overflow-hidden" style="height: 400px;">
-                                    <span class="text-muted">Select movie to see poster</span>
+                                <div id="posterBox" class="booking-form rounded-4 d-flex align-items-center justify-content-center overflow-hidden" style="height: 400px;">
+                                    <span style="color: rgba(255, 255, 255, 0.6);">Select movie to see poster</span>
                                 </div>
                             </div>
 
@@ -397,12 +636,12 @@ foreach ($all_classes as $cls) {
                                 </div>
 
                                 <!-- Step 6: Visual Seat Selection -->
-                                <div class="mb-4" id="seatSelectionArea" style="display: none;">
-                                    <label class="form-label fw-bold">6. Select Your Seats</label>
+                                <div class="seat-selection-area" id="seatSelectionArea" style="display: none;">
+                                    <label class="form-label">6. Select Your Seats</label>
 
                                     <!-- Screen -->
                                     <div class="text-center mb-4">
-                                        <div style="background: linear-gradient(180deg, #333 0%, #666 100%); color: white; padding: 15px 50px; border-radius: 10px 10px 50px 50px; margin: 0 auto; max-width: 400px; box-shadow: 0 10px 30px rgba(0,0,0,0.3);">
+                                        <div class="screen-display">
                                             <i class="fas fa-tv me-2"></i> SCREEN
                                         </div>
                                     </div>
@@ -413,14 +652,14 @@ foreach ($all_classes as $cls) {
                                     </div>
 
                                     <!-- Legend -->
-                                    <div class="d-flex justify-content-center gap-3 mb-3">
-                                        <span class="badge bg-success">Available</span>
-                                        <span class="badge bg-danger">Booked</span>
-                                        <span class="badge bg-primary">Selected</span>
+                                    <div class="legend-badges">
+                                        <span class="legend-badge available">Available</span>
+                                        <span class="legend-badge booked">Booked</span>
+                                        <span class="legend-badge selected">Selected</span>
                                     </div>
 
                                     <!-- Selected Seats Display -->
-                                    <div class="alert alert-info" id="selectedSeatsDisplay">
+                                    <div class="selected-seats-display" id="selectedSeatsDisplay">
                                         <strong>Selected Seats:</strong> <span id="selectedSeatsList">None</span>
                                     </div>
 
@@ -444,7 +683,7 @@ foreach ($all_classes as $cls) {
                                     💡 Kids get 50% discount. Adults pay full price.
                                 </div>
 
-                                <button type="submit" class="btn btn-primary w-100 py-3 fw-bold mt-4 shadow" id="confirmBtn" disabled>
+                                <button type="submit" class="confirm-btn w-100 mt-4" id="confirmBtn" disabled>
                                     🎟️ CONFIRM BOOKING
                                 </button>
                             </div>
@@ -593,8 +832,20 @@ function updatePosterAndPrices() {
     const tid = t_sel.value;
     const mid = m_sel.value;
     
-    if (!mid) {
-        posterBox.innerHTML = '<span class="text-muted">Select movie to see poster</span>';
+    if (!mid && !tid) {
+        posterBox.innerHTML = '<span style="color: rgba(255, 255, 255, 0.6);">Select theater to see movies</span>';
+        Object.keys(priceElements).forEach(key => {
+            if (priceElements[key]) priceElements[key].textContent = 'Rs. 0';
+        });
+        return;
+    }
+    
+    if (!mid && tid) {
+        // Show all available movies for this theater
+        const theaterMovies = allData.filter(x => x.theater_id == tid);
+        if (theaterMovies.length > 0 && theaterMovies[0].poster) {
+            posterBox.innerHTML = `<img src="images/${theaterMovies[0].poster}" class="w-100 h-100 rounded-4" style="object-fit:cover;" onerror="this.parentElement.innerHTML='<span style=color: rgba(255, 255, 255, 0.6);>No poster available</span>'">`;
+        }
         Object.keys(priceElements).forEach(key => {
             if (priceElements[key]) priceElements[key].textContent = 'Rs. 0';
         });
@@ -608,7 +859,7 @@ function updatePosterAndPrices() {
     }
     
     if (filtered.length > 0 && filtered[0].poster) {
-        posterBox.innerHTML = `<img src="images/${filtered[0].poster}" class="w-100 h-100 rounded-4" style="object-fit:cover;" onerror="this.parentElement.innerHTML='<span class=text-muted>No poster available</span>'">`;
+        posterBox.innerHTML = `<img src="images/${filtered[0].poster}" class="w-100 h-100 rounded-4" style="object-fit:cover;" onerror="this.parentElement.innerHTML='<span style=color: rgba(255, 255, 255, 0.6);>No poster available</span>'">`;
     }
 
     // Update prices - get first show's pricing
@@ -663,21 +914,16 @@ d_sel.addEventListener('change', function () {
     s_sel.value = '';
     
     if (!date || !tid || !mid) {
-        timeSlotsContainer.innerHTML = '<span class="text-muted">Select Date First</span>';
+        timeSlotsContainer.innerHTML = '<span style="color: rgba(255, 255, 255, 0.6);">Select Date First</span>';
         return;
     }
     
     // Validate date is available
     const availableDates = JSON.parse(d_sel.dataset.availableDates || '[]');
     if (!availableDates.includes(date)) {
-        Swal.fire({
-            icon: 'warning',
-            title: 'No Shows Available',
-            text: 'No shows available on this date. Please select another date.',
-            confirmButtonColor: '#007bff'
-        });
+        showNoShowsModal();
         d_sel.value = '';
-        timeSlotsContainer.innerHTML = '<span class="text-muted">Select Date First</span>';
+        timeSlotsContainer.innerHTML = '<span style="color: rgba(255, 255, 255, 0.6);">Select Date First</span>';
         return;
     }
 
@@ -685,7 +931,7 @@ d_sel.addEventListener('change', function () {
     const filtered = allData.filter(x => x.movie_id == mid && x.theater_id == tid && x.show_date == date);
     
     if (filtered.length === 0) {
-        timeSlotsContainer.innerHTML = '<span class="text-muted">No shows available</span>';
+        showNoShowsModal();
         return;
     }
     
@@ -1014,6 +1260,49 @@ kidsCountInput.addEventListener('change', updateAdultsCount);
     border-color: #007bff !important;
     color: white !important;
     box-shadow: 0 4px 12px rgba(0,123,255,0.4) !important;
+}
+
+// Function to show no shows modal
+function showNoShowsModal() {
+    const modal = document.createElement('div');
+    modal.innerHTML = `
+        <div class="modal fade show d-block" tabindex="-1" style="background: rgba(0,0,0,0.8); display: flex !important; align-items: center; justify-content: center; position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: 9999;">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content" style="background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 16px;">
+                    <div class="modal-header border-0" style="padding: 1.5rem 1.5rem 0;">
+                        <h5 class="modal-title" style="color: white; font-weight: 700;">
+                            <i class="fas fa-calendar-times me-2" style="color: #e50914;"></i>
+                            No Shows Available
+                        </h5>
+                    </div>
+                    <div class="modal-body text-center" style="padding: 2rem;">
+                        <div class="mb-3">
+                            <i class="fas fa-film fa-4x" style="color: rgba(255, 255, 255, 0.3);"></i>
+                        </div>
+                        <h4 style="color: white; margin-bottom: 1rem;">No Shows Available</h4>
+                        <p style="color: rgba(255, 255, 255, 0.8); margin-bottom: 1.5rem;">
+                            There are no shows available for the selected date. Please choose a different date to see available showtimes.
+                        </p>
+                        <div style="display: flex; gap: 1rem; justify-content: center;">
+                            <button type="button" class="btn btn-outline-light" onclick="closeNoShowsModal()" style="border: 1px solid rgba(255, 255, 255, 0.3); color: white; padding: 0.75rem 1.5rem; border-radius: 8px;">
+                                <i class="fas fa-calendar-alt me-2"></i>
+                                Choose Another Date
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    `;
+    document.body.appendChild(modal);
+}
+
+// Function to close no shows modal
+function closeNoShowsModal() {
+    const modal = document.querySelector('.modal.show');
+    if (modal) {
+        modal.remove();
+    }
 }
 </style>
 

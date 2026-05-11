@@ -1,6 +1,15 @@
 <?php
 include_once 'connection.php';
 include_once 'header.php';
+?>
+<style>
+body { 
+    background: linear-gradient(135deg, #2d1b69 0%, #0f3460 25%, #16213e 50%, #1a1a2e 75%, #0f0f0f 100%); 
+    min-height: 100vh; 
+    position: relative; 
+}
+</style>
+<?php
 
 // Current page
 $page = isset($_GET['page']) ? (int)$_GET['page'] : 1;

@@ -3,13 +3,6 @@ Template Name: Movie Theme
 File: Layout CSS
 */
 
-
-body{
-    margin:0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
 /* now showing cards css */
 /* Main card */
 .trend_2i {
@@ -64,104 +57,7 @@ body{
 
 
 
-/* carousal css */
-/* Carousel main */
-.carousal {
-  position: relative;
-  width: 100%;
-  height: 90vh;
-  overflow: hidden;
-}
 
-/* Slides wrapper */
-.slides {
-  position: relative;
-  width: 100%;
-  height: 100%;
-}
-
-/* Each slide */
-.slide {
-  position: absolute;
-  width: 100%;
-  height: 100%;
-  top: 0;
-  left: 0;
-
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-
-  opacity: 0;
-  transition: opacity 0.7s ease-in-out;
-}
-
-/* Active slide (JS toggles this) */
-.slide.active {
-  opacity: 1;
-  z-index: 1;
-}
-
-/* Buttons */
-.prev,
-.next {
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-
-  background: rgba(0, 0, 0, 0.5);
-  color: #fff;
-  border: none;
-
-  font-size: 28px;
-  padding: 10px 15px;
-  cursor: pointer;
-
-  z-index: 2;
-  border-radius: 50%;
-}
-
-/* Position buttons */
-.prev {
-  left: 20px;
-}
-
-.next {
-  right: 20px;
-}
-
-/* Hover effect */
-.prev:hover,
-.next:hover {
-  background: #d96c2c;
-}
-
-/* Responsive (mobile) */
-@media (max-width: 768px) {
-  .carousal {
-    height: 60vh;
-  }
-
-  .prev,
-  .next {
-    font-size: 20px;
-    padding: 8px 12px;
-  }
-}
-
-
-.slide {
-  opacity: 0;
-  transition: opacity 0.7s ease-in-out;
-  position: absolute;
-  width: 100%;
-  height: 100%;
-}
-
-.slide.active {
-  opacity: 1;
-  z-index: 1;
-}
 
 /*********************join****************/
 .join_1li1 span{
@@ -340,3 +236,6 @@ padding-top:25%!important;
 padding-top:20%!important; 
 }
 }
+
+
+
